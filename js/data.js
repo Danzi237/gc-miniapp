@@ -11,7 +11,7 @@ window.GC_I18N = {
 
     topbar: { note: 'Приватный Minecraft-сервер', badge: 'Сезон IV' },
 
-    nav: { home: 'Главная', season: 'Сезоны', gallery: 'Галерея', community: 'Соц-Сети', santa: 'Дед Мороз' },
+    nav: { home: 'Главная', season: 'Сезоны', gallery: 'Галерея', community: 'Соц-Сети', santa: 'Дед Мороз', site: 'Сайт' },
 
     lang: { label: 'Язык', choose: 'Выбрать язык сайта' },
 
@@ -317,7 +317,7 @@ window.GC_I18N = {
 
     topbar: { note: 'Прыватны Minecraft-сервер', badge: 'Сезон IV' },
 
-    nav: { home: 'Галоўная', season: 'Сезоны', gallery: 'Галерэя', community: 'Сацсеткі', santa: 'Дзед Мароз' },
+    nav: { home: 'Галоўная', season: 'Сезоны', gallery: 'Галерэя', community: 'Сацсеткі', santa: 'Дзед Мароз', site: 'Сайт' },
 
     lang: { label: 'Мова', choose: 'Выбраць мову сайта' },
 

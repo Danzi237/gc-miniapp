@@ -351,9 +351,7 @@
         '<div class="article-empty__note">' +
         '<b>' + esc(A.emptyTitle || '') + '</b>' +
         '<p>' + esc(A.emptyDesc || '') + '</p>' +
-        '</div>' +
-        '<button class="btn btn--ghost btn--small" type="button" data-link="' + esc(s.url) + '">' +
-        esc(A.openSite || '') + '</button>';
+        '</div>';
       return;
     }
 
@@ -362,10 +360,6 @@
 
     var html = (art.blocks || []).map(function (b) { return articleBlockHtml(b, A); }).join('');
     if (art.date) html += '<p class="article__date">' + esc(art.date) + '</p>';
-    if (art.url) {
-      html += '<div class="article__footer"><button class="btn btn--ghost btn--small" type="button" data-link="' + esc(art.url) + '">' +
-        esc(A.openSite || '') + '</button></div>';
-    }
     body.innerHTML = html;
   }
 
@@ -1738,8 +1732,10 @@
   function bindTabs() {
     $all('.tabbar__item').forEach(function (btn) {
       btn.addEventListener('click', function () {
+        var tab = btn.getAttribute('data-tab');
+        if (!tab) return;
         hapticImpact('light');
-        switchTab(btn.getAttribute('data-tab'));
+        switchTab(tab);
       });
     });
 
@@ -1808,6 +1804,7 @@
 
     var savedTab = null;
     try { savedTab = localStorage.getItem('gc_tab'); } catch (e) { /* noop */ }
+    if (savedTab === 'santa') savedTab = 'home';
     switchTab(savedTab || 'home');
   }
 
