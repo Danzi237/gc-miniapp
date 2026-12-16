@@ -596,6 +596,205 @@ button:focus-visible, a:focus-visible {
 
 .article-empty__note p { font-size: 13px; line-height: 1.55; color: var(--muted); }
 
+.article__p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
+.article__p--code {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.article__p--code code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: var(--accent-2);
+  white-space: pre-wrap;
+}
+
+.article__p--em {
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.article__h {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  margin: 22px 0 12px;
+}
+
+.article__figure {
+  margin: 4px 0 18px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.article__figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.article__list {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.article__list li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.article__list li::marker { color: var(--accent-2); }
+
+.article__quote {
+  margin: 20px 0;
+  padding: 14px 16px;
+  border-left: 3px solid var(--accent-2);
+  background: var(--accent-soft);
+  border-radius: 0 12px 12px 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.article__link {
+  display: inline;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+  font-weight: 600;
+  color: var(--accent-2);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.article__gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 4px 0 18px;
+}
+
+.article__thumb {
+  display: block;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--card);
+  cursor: pointer;
+}
+
+.article__thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.article__meta {
+  margin: 20px 0 16px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.article__meta-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.article__meta-label,
+.article__meta-dates span,
+.article__meta-foot span {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+
+.article__meta-days {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--accent-2);
+}
+
+.article__meta-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.article__meta-dates div,
+.article__meta-foot div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.article__meta-dates b,
+.article__meta-foot b {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.article__meta-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.article__download {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.article__lost {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f87171;
+  background: rgba(248, 113, 113, 0.12);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  border-radius: 999px;
+  padding: 5px 10px;
+}
+
+.article__date {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 16px;
+}
+
+.article__footer {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0 8px;
+}
+
 /* ---------- Дед Мороз ---------- */
 
 .santa-hero {

@@ -131,6 +131,27 @@
       e.preventDefault();
       hapticImpact('light');
       openLink(el.getAttribute('data-link'));
+      return;
+    }
+    var artBtn = e.target && e.target.closest ? e.target.closest('[data-article]') : null;
+    if (artBtn) {
+      e.preventDefault();
+      hapticImpact('light');
+      var activeScreen = document.querySelector('.screen--active');
+      var from = activeScreen && activeScreen.getAttribute('data-screen') === 'home' ? 'home' : 'season';
+      openArticle(artBtn.getAttribute('data-article'), from);
+      return;
+    }
+    var thumb = e.target && e.target.closest ? e.target.closest('.article__thumb') : null;
+    if (thumb) {
+      e.preventDefault();
+      hapticImpact('light');
+      var galleryEl = thumb.closest('.article__gallery');
+      var imgs = galleryEl ? Array.prototype.map.call(galleryEl.querySelectorAll('img'), function (im) {
+        return im.getAttribute('src');
+      }) : [];
+      var idx = parseInt(thumb.getAttribute('data-article-image'), 10) || 0;
+      openViewer(idx, imgs);
     }
   });
 
@@ -190,6 +211,11 @@
 
     $all('[data-link-key]').forEach(function (el) {
       var key = el.getAttribute('data-link-key');
+      if (key === 'lobby') {
+        el.removeAttribute('data-link');
+        el.setAttribute('data-article', 'lobby');
+        return;
+      }
       var url = T.links && T.links[key];
       if (url) el.setAttribute('data-link', url);
     });
@@ -209,9 +235,11 @@
     }).join('');
   }
 
-  /* ---------- Прошлые сезоны (внутренние статьи) ---------- */
+  /* ---------- Прошлые сезоны и статьи ---------- */
 
   var currentSeason = -1;
+  var currentArticleKey = null;
+  var articleFrom = 'season';
 
   function renderSeasons() {
     var box = $('#seasons-list');
@@ -237,42 +265,141 @@
     };
   }
 
-  function renderSeasonArticle() {
-    var seasons = (T.season && T.season.seasons) || [];
-    var s = seasons[currentSeason];
-    if (!s) return;
-    var A = (T.season && T.season.article) || {};
+  function getArticleData(key) {
+    var all = window.GC_ARTICLES;
+    if (!all || !key) return null;
+    var pack = all[lang] || all.ru;
+    return (pack && pack[key]) || null;
+  }
 
-    $('#article-kicker').textContent = (A.kicker || '') + ' ' + s.number;
-    $('#article-title').textContent = s.title;
-    $('#article-body').innerHTML =
-      '<p class="article-empty__name">' + esc(s.name || '') + '</p>' +
-      '<p class="article-empty__summary">' + esc(s.text || '') + '</p>' +
-      '<div class="article-empty__note">' +
-      '<b>' + esc(A.emptyTitle || '') + '</b>' +
-      '<p>' + esc(A.emptyDesc || '') + '</p>' +
-      '</div>' +
-      '<button class="btn btn--ghost btn--small" type="button" data-link="' + esc(s.url) + '">' +
-      esc(A.openSite || '') + '</button>';
+  function articleBlockHtml(b, A) {
+    if (!b) return '';
+    if (b.t === 'p') {
+      if (b.style === 'code') return '<p class="article__p article__p--code"><code>' + esc(b.text) + '</code></p>';
+      if (b.style === 'em') return '<p class="article__p article__p--em"><em>' + esc(b.text) + '</em></p>';
+      return '<p class="article__p">' + esc(b.text) + '</p>';
+    }
+    if (b.t === 'h') return '<h3 class="article__h">' + esc(b.text) + '</h3>';
+    if (b.t === 'img') {
+      return '<figure class="article__figure"><img src="' + esc(b.src) + '" alt="' + esc(b.alt || '') + '" loading="lazy"></figure>';
+    }
+    if (b.t === 'list') {
+      return '<ul class="article__list">' + (b.items || []).map(function (x) {
+        return '<li>' + esc(x) + '</li>';
+      }).join('') + '</ul>';
+    }
+    if (b.t === 'quote') return '<blockquote class="article__quote">' + esc(b.text) + '</blockquote>';
+    if (b.t === 'links') {
+      return '<p class="article__p">' + (b.parts || []).map(function (part) {
+        if (part && part.url) {
+          return '<button class="article__link" type="button" data-link="' + esc(part.url) + '">' + esc(part.text) + '</button>';
+        }
+        return esc((part && part.text) || '');
+      }).join('') + '</p>';
+    }
+    if (b.t === 'gallery') {
+      var imgs = b.images || [];
+      if (!imgs.length) return '';
+      return '<div class="article__gallery">' + imgs.map(function (src, i) {
+        var alt = (b.alt || '') + ' ' + (i + 1);
+        return '<button class="article__thumb" type="button" data-article-image="' + i + '" aria-label="' + esc(alt) + '">' +
+          '<img src="' + esc(src) + '" alt="' + esc(b.alt || '') + '" loading="lazy">' +
+          '</button>';
+      }).join('') + '</div>';
+    }
+    if (b.t === 'meta') {
+      var html = '<div class="article__meta">' +
+        '<div class="article__meta-head">' +
+        '<span class="article__meta-label">' + esc(A.seasonLasted || '') + '</span>' +
+        '<b class="article__meta-days">' + esc(b.days || '') + '</b>' +
+        '</div>' +
+        '<div class="article__meta-dates">' +
+        '<div><span>' + esc(A.opened || '') + '</span><b>' + esc(b.open || '') + '</b></div>' +
+        '<div><span>' + esc(A.closed || '') + '</span><b>' + esc(b.close || '') + '</b></div>' +
+        '</div>' +
+        '<div class="article__meta-foot">' +
+        '<div><span>' + esc(A.version || '') + '</span><b>' + esc(b.version || '') + '</b></div>';
+      if (b.download) {
+        html += '<button class="btn btn--ghost btn--small article__download" type="button" data-link="' + esc(b.download) + '">' +
+          '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>' +
+          '<span>' + esc(A.download || '') + '</span></button>';
+      } else if (b.lost) {
+        html += '<span class="article__lost">' + esc(b.lost) + '</span>';
+      }
+      html += '</div></div>';
+      return html;
+    }
+    return '';
+  }
+
+  function renderArticle() {
+    if (!currentArticleKey) return;
+    var body = $('#article-body');
+    if (!body) return;
+    var A = (T.season && T.season.article) || {};
+    var art = getArticleData(currentArticleKey);
+
+    if (!art) {
+      var seasons = (T.season && T.season.seasons) || [];
+      var s = seasons[currentSeason];
+      if (!s) { body.innerHTML = ''; return; }
+      $('#article-kicker').textContent = (A.kicker || '') + ' ' + s.number;
+      $('#article-title').textContent = s.title;
+      body.innerHTML =
+        '<p class="article-empty__name">' + esc(s.name || '') + '</p>' +
+        '<p class="article-empty__summary">' + esc(s.text || '') + '</p>' +
+        '<div class="article-empty__note">' +
+        '<b>' + esc(A.emptyTitle || '') + '</b>' +
+        '<p>' + esc(A.emptyDesc || '') + '</p>' +
+        '</div>' +
+        '<button class="btn btn--ghost btn--small" type="button" data-link="' + esc(s.url) + '">' +
+        esc(A.openSite || '') + '</button>';
+      return;
+    }
+
+    $('#article-kicker').textContent = art.kicker || '';
+    $('#article-title').textContent = art.title || '';
+
+    var html = (art.blocks || []).map(function (b) { return articleBlockHtml(b, A); }).join('');
+    if (art.date) html += '<p class="article__date">' + esc(art.date) + '</p>';
+    if (art.url) {
+      html += '<div class="article__footer"><button class="btn btn--ghost btn--small" type="button" data-link="' + esc(art.url) + '">' +
+        esc(A.openSite || '') + '</button></div>';
+    }
+    body.innerHTML = html;
+  }
+
+  function renderSeasonArticle() {
+    renderArticle();
   }
 
   function onArticleBack() {
+    var from = articleFrom || 'season';
     currentSeason = -1;
+    currentArticleKey = null;
+    articleFrom = 'season';
     if (inTG && tg.BackButton) {
       try { tg.BackButton.hide(); tg.BackButton.offClick(onArticleBack); } catch (e) { /* noop */ }
     }
-    switchTab('season');
+    switchTab(from);
+  }
+
+  function openArticle(key, from) {
+    if (!getArticleData(key)) return;
+    currentArticleKey = key;
+    currentSeason = key.indexOf('season-') === 0 ? (parseInt(key.slice(7), 10) - 1) : -1;
+    articleFrom = from || 'season';
+    renderArticle();
+    switchTab('article');
+    if (inTG && tg.BackButton) {
+      try { tg.BackButton.show(); tg.BackButton.onClick(onArticleBack); } catch (e) { /* noop */ }
+    }
   }
 
   function openSeasonArticle(i) {
     var seasons = (T.season && T.season.seasons) || [];
     if (!seasons[i]) return;
-    currentSeason = i;
-    renderSeasonArticle();
-    switchTab('article');
-    if (inTG && tg.BackButton) {
-      try { tg.BackButton.show(); tg.BackButton.onClick(onArticleBack); } catch (e) { /* noop */ }
-    }
+    openArticle('season-' + (i + 1), 'season');
   }
 
   /* ---------- Дед Мороз ---------- */
@@ -1390,20 +1517,28 @@
 
   /* ---------- Просмотрщик галереи ---------- */
 
-  var viewer = { open: false, index: 0 };
+  var viewer = { open: false, index: 0, list: null };
   var viewerEl, viewerImg, viewerCounter;
   var touchStartX = 0;
 
-  function renderViewer() {
-    if (!SH.gallery || !SH.gallery[viewer.index]) return;
-    viewerImg.src = SH.gallery[viewer.index];
-    viewerImg.alt = galleryAlt(viewer.index);
-    viewerCounter.textContent = (viewer.index + 1) + ' / ' + SH.gallery.length;
+  function viewerItems() {
+    return (viewer.list && viewer.list.length) ? viewer.list : (SH.gallery || []);
   }
 
-  function openViewer(index) {
-    if (!SH.gallery || !SH.gallery.length) return;
-    viewer.index = Math.max(0, Math.min(index, SH.gallery.length - 1));
+  function renderViewer() {
+    var list = viewerItems();
+    if (!list[viewer.index]) return;
+    viewerImg.src = list[viewer.index];
+    viewerImg.alt = viewer.list ? ((T.gallery && T.gallery.title) || 'GlobalCommunity') : galleryAlt(viewer.index);
+    viewerCounter.textContent = (viewer.index + 1) + ' / ' + list.length;
+  }
+
+  function openViewer(index, list) {
+    var custom = (list && list.length) ? list : null;
+    var items = custom || SH.gallery;
+    if (!items || !items.length) return;
+    viewer.list = custom;
+    viewer.index = Math.max(0, Math.min(index, items.length - 1));
     viewer.open = true;
     renderViewer();
     viewerEl.classList.add('viewer--open');
@@ -1419,6 +1554,7 @@
 
   function closeViewer() {
     viewer.open = false;
+    viewer.list = null;
     viewerEl.classList.remove('viewer--open');
     viewerEl.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -1428,8 +1564,10 @@
   }
 
   function viewerNav(dir) {
-    if (!viewer.open || !SH.gallery) return;
-    viewer.index = (viewer.index + dir + SH.gallery.length) % SH.gallery.length;
+    if (!viewer.open) return;
+    var list = viewerItems();
+    if (!list.length) return;
+    viewer.index = (viewer.index + dir + list.length) % list.length;
     renderViewer();
     hapticImpact('selection');
   }
@@ -1509,7 +1647,7 @@
     buildAccordion($('#faq-list'), T.faq && T.faq.items);
     renderSanta();
     renderSantaLetter();
-    if (currentSeason >= 0) renderSeasonArticle();
+    if (currentArticleKey) renderArticle();
     renderLang();
     if (viewer.open) renderViewer();
     setLangMenuOpen(false);
@@ -1575,8 +1713,9 @@
     if (ALL_SCREENS.indexOf(name) === -1) name = 'home';
 
     // статья сезона — подэкран вкладки «Сезоны»
-    if (name !== 'article' && currentSeason >= 0) {
+    if (name !== 'article' && (currentSeason >= 0 || currentArticleKey)) {
       currentSeason = -1;
+      currentArticleKey = null;
       if (inTG && tg.BackButton) {
         try { tg.BackButton.hide(); tg.BackButton.offClick(onArticleBack); } catch (e) { /* noop */ }
       }
