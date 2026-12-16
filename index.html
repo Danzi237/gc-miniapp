@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
+  <title>GlobalCommunity</title>
+  <link rel="icon" type="image/webp" href="assets/logo.webp">
+  <!-- Telegram Web App SDK подключается динамически в js/app.js (не блокирует загрузку) -->
+  <link rel="stylesheet" href="css/style.css?v=7">
+</head>
+<body>
+  <div class="app">
+
+    <!-- Шапка -->
+    <header class="topbar">
+      <div class="topbar__inner">
+        <img class="topbar__logo" src="assets/logo.webp" alt="Логотип GlobalCommunity" width="31" height="34">
+        <div class="topbar__titles">
+          <span class="topbar__name">GlobalCommunity</span>
+          <span class="topbar__note" data-i18n="topbar.note">Приватный Minecraft-сервер</span>
+        </div>
+        <span class="topbar__badge" data-i18n="topbar.badge">Сезон IV</span>
+
+        <!-- Переключатель языка (как на сайте: флаг + меню) -->
+        <div class="lang" id="lang">
+          <button class="lang__btn" id="lang-btn" type="button" aria-haspopup="menu" aria-expanded="false" data-i18n-aria="lang.choose" aria-label="Выбрать язык">
+            <span class="lang__flag" id="lang-flag" aria-hidden="true"></span>
+            <span class="lang__code" id="lang-code">RU</span>
+            <svg class="lang__chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="lang__menu" id="lang-menu" role="menu" hidden></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="screens" id="screens">
+
+      <!-- ГЛАВНАЯ -->
+      <section class="screen screen--active" id="screen-home" data-screen="home">
+        <div class="hero">
+          <div class="hero__glow" aria-hidden="true"></div>
+          <img class="hero__logo" src="assets/logo.webp" alt="GlobalCommunity" width="84" height="92">
+          <h1 class="hero__title" data-i18n-html="hero.title">Мир становится<br>ближе.</h1>
+          <p class="hero__subtitle" data-i18n="hero.subtitle">Делаем мир, который мы создаём вместе, где каждый становится частью общей истории.</p>
+          <div class="hero__actions">
+            <button class="btn btn--primary" id="btn-apply" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+              <span data-i18n="hero.apply">Подать анкету</span>
+            </button>
+            <button class="btn btn--ghost" id="btn-about" type="button" data-i18n="hero.about">О сервере</button>
+          </div>
+        </div>
+
+        <div class="section" id="about-block">
+          <p class="section__kicker" data-i18n="about.kicker">Почему мы?</p>
+          <h2 class="section__title" data-i18n="about.title">Все просто.</h2>
+          <p class="section__text" data-i18n="about.text">GlobalCommunity — мир, построенный на свободе творчества, взаимном уважении и совместных приключениях. Вот принципы, которые лежат в основе нашего проекта.</p>
+          <div class="principles" id="principles"></div>
+          <div class="note-card">
+            <span class="note-card__icon" aria-hidden="true">✨</span>
+            <div>
+              <b data-i18n="about.moreTitle">И это ещё не всё</b>
+              <p data-i18n="about.moreText">В GlobalCommunity есть особенности, о которых мы пока не рассказываем. Некоторые детали остаются загадкой — самое интересное ещё впереди.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <p class="section__kicker" data-i18n="season.kicker">Новый сезон</p>
+          <h2 class="section__title" data-i18n="season.title">Готовим четвёртый сезон</h2>
+          <article class="season-card">
+            <img class="season-card__img" src="assets/lobby.jpg" alt="Новое лобби GlobalCommunity в четвёртом сезоне" loading="lazy">
+            <div class="season-card__body">
+              <p data-i18n="season.cardText">Уже готово новое лобби! Мы добавили интерактив и улучшили внешний вид. Механики и другие обновления появятся здесь после анонса.</p>
+              <button class="btn btn--ghost btn--small" data-link-key="lobby" type="button" data-i18n="season.read">Читать статью</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- СЕЗОНЫ -->
+      <section class="screen" id="screen-season" data-screen="season">
+        <div class="section">
+          <p class="section__kicker" data-i18n="season.screenKicker">Четвёртый сезон</p>
+          <h2 class="section__title" data-i18n="season.screenTitle">Что готово и что дальше</h2>
+          <article class="season-card">
+            <span class="season-card__badge" data-i18n="season.badge">Уже готово</span>
+            <img class="season-card__img" src="assets/lobby.jpg" alt="Новое лобби GlobalCommunity в четвёртом сезоне" loading="lazy">
+            <div class="season-card__body">
+              <b data-i18n="season.lobbyTitle">Новое лобби в четвёртом сезоне</b>
+              <p data-i18n="season.lobbyDesc">Что изменилось и как это выглядит — читайте в статье.</p>
+              <button class="btn btn--ghost btn--small" data-link-key="lobby" type="button" data-i18n="season.read">Читать статью</button>
+            </div>
+          </article>
+        </div>
+
+        <div class="section">
+          <h2 class="section__title section__title--sm" data-i18n="season.startTitle">Вопросы о старте сезона</h2>
+          <p class="section__text" data-i18n="season.startDesc">Дата, вайтлист, прошлый мир и перенос вещей</p>
+          <div class="accordion" id="season4-faq"></div>
+          <button class="btn btn--primary btn--wide" data-link="https://discord.gg/wZhSArtnS5" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <span data-i18n="season.discord">Анонсы в Discord</span>
+          </button>
+        </div>
+
+        <div class="section">
+          <h2 class="section__title section__title--sm" data-i18n="season.pastTitle">Прошлые сезоны</h2>
+          <p class="section__text" data-i18n="season.pastDesc">Коротко о прошлых сезонах и о том, что готовится сейчас</p>
+          <div class="seasons" id="seasons-list"></div>
+        </div>
+
+        <!-- FAQ (перенесён из отдельной вкладки) -->
+        <div class="section" id="faq-block">
+          <p class="section__kicker" data-i18n="faq.kicker">ЧАВО</p>
+          <h2 class="section__title section__title--sm" data-i18n="faq.title">Частые вопросы</h2>
+          <p class="section__text" data-i18n="faq.desc">Ответы на вопросы, которые чаще всего возникают до подачи анкеты.</p>
+          <div class="accordion" id="faq-list"></div>
+          <div class="faq-cta">
+            <p data-i18n="faq.noAnswer">Не нашли ответа на свой вопрос?</p>
+            <button class="btn btn--primary btn--wide" data-link="https://discord.gg/wZhSArtnS5" type="button" data-i18n="faq.ask">Спросить в Discord</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- СТАТЬЯ СЕЗОНА -->
+      <section class="screen" id="screen-article" data-screen="article">
+        <div class="section">
+          <button class="btn btn--ghost btn--small article-back" id="article-back" type="button">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span data-i18n="season.article.back">Назад к сезонам</span>
+          </button>
+          <p class="section__kicker" id="article-kicker">Сезон I</p>
+          <h2 class="section__title" id="article-title">Первый сезон</h2>
+          <div class="article-empty" id="article-body"></div>
+        </div>
+      </section>
+
+      <!-- ГАЛЕРЕЯ -->
+      <section class="screen" id="screen-gallery" data-screen="gallery">
+        <div class="section">
+          <h2 class="section__title section__title--sm" data-i18n="gallery.title">Скриншоты прошлых сезонов</h2>
+          <p class="section__text" data-i18n="gallery.desc">Нажмите на кадр, чтобы рассмотреть ближе</p>
+          <div class="gallery" id="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- ДЕД МОРОЗ -->
+      <section class="screen" id="screen-santa" data-screen="santa">
+        <div class="santa-hero">
+          <img class="santa-hero__img" src="assets/santa/hero.webp" alt="" aria-hidden="true">
+          <div class="santa-hero__content">
+            <p class="section__kicker santa-hero__kicker" data-i18n="santa.kicker">Новый год</p>
+            <h2 class="santa-hero__title">
+              <span data-i18n="santa.title1">Письмо</span>
+              <span class="santa-hero__title-accent" data-i18n="santa.title2">Деду Морозу</span>
+            </h2>
+            <p class="santa-hero__desc" data-i18n="santa.desc">Расскажи, как прошёл год на сервере, попроси подарок и выбери коробку, в которой он будет ждать тебя под ёлкой.</p>
+            <div class="santa-hero__actions">
+              <button class="btn btn--primary" id="santa-write" type="button" data-i18n="santa.write">Написать письмо</button>
+              <button class="btn btn--ghost" id="santa-how" type="button" data-i18n="santa.how">Как это работает</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="section" id="santa-letter">
+          <h2 class="section__title section__title--sm" data-i18n="santa.letterTitle">Твоё письмо</h2>
+          <div id="santa-letter-body"></div>
+        </div>
+
+        <div class="section" id="santa-steps">
+          <h2 class="section__title section__title--sm" data-i18n="santa.stepsTitle">Как это работает</h2>
+          <div class="santa-steps" id="santa-steps-list"></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section__title section__title--sm" id="santa-ask-title"></h2>
+          <p class="section__text" id="santa-ask-desc"></p>
+          <div class="santa-ideas" id="santa-ideas"></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section__title section__title--sm" id="santa-rules-title"></h2>
+          <p class="section__text" id="santa-rules-desc"></p>
+          <div class="santa-rules" id="santa-rules"></div>
+        </div>
+
+        <div class="section">
+          <h2 class="section__title section__title--sm" id="santa-ex-title"></h2>
+          <p class="section__text" id="santa-ex-desc"></p>
+          <div class="santa-examples" id="santa-examples"></div>
+        </div>
+
+        <div class="section">
+          <div class="note-card santa-choose">
+            <span class="note-card__icon" aria-hidden="true">🎁</span>
+            <div>
+              <b id="santa-choose-title"></b>
+              <p id="santa-choose-desc"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- СОЦ-СЕТИ -->
+      <section class="screen" id="screen-community" data-screen="community">
+        <div class="section">
+          <p class="section__kicker" data-i18n="community.kicker">Сообщество</p>
+          <h2 class="section__title section__title--sm" data-i18n="community.title">Где нас найти</h2>
+          <div class="socials" id="socials-list"></div>
+        </div>
+
+        <div class="section">
+          <button class="btn btn--ghost btn--wide" data-link-key="site" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span data-i18n="community.site">Открыть сайт globalcommunity.ru</span>
+          </button>
+        </div>
+
+        <footer class="footer">
+          <p class="footer__copy">© 2026 GlobalCommunity</p>
+          <p class="footer__disclaimer" data-i18n="footer.disclaimer">Minecraft — товарный знак Mojang Studios. Проект не связан с Mojang или Microsoft.</p>
+          <p class="footer__dev"><span data-i18n="footer.dev">Разработка</span> <a href="#" data-link="https://lonam-dev.vercel.app/">L0nam</a></p>
+        </footer>
+      </section>
+
+    </main>
+
+    <!-- Нижняя навигация -->
+    <nav class="tabbar" id="tabbar">
+      <button class="tabbar__item tabbar__item--active" data-tab="home" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span data-i18n="nav.home">Главная</span>
+      </button>
+      <button class="tabbar__item" data-tab="season" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+        <span data-i18n="nav.season">Сезоны</span>
+      </button>
+      <button class="tabbar__item" data-tab="gallery" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span data-i18n="nav.gallery">Галерея</span>
+      </button>
+      <button class="tabbar__item" data-tab="community" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span data-i18n="nav.community">Соц-Сети</span>
+      </button>
+      <button class="tabbar__item" data-tab="santa" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+        <span data-i18n="nav.santa">Дед Мороз</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Модалка выбора коробки -->
+  <div class="modal" id="box-modal" aria-hidden="true">
+    <div class="modal__backdrop" data-santa-action="close-picker"></div>
+    <div class="modal__sheet" role="dialog" aria-modal="true" aria-labelledby="box-modal-title">
+      <div class="modal__head">
+        <b id="box-modal-title"></b>
+        <button class="modal__close" id="box-modal-close" type="button" data-santa-action="close-picker" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal__body" id="box-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Модалка подтверждения отправки -->
+  <div class="modal" id="confirm-modal" aria-hidden="true">
+    <div class="modal__backdrop" data-santa-action="close-confirm"></div>
+    <div class="modal__sheet modal__sheet--sm" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+      <div class="modal__head">
+        <b id="confirm-title"></b>
+      </div>
+      <div class="modal__body">
+        <p class="confirm-text" id="confirm-text"></p>
+        <div class="confirm-actions">
+          <button class="btn btn--ghost" type="button" data-santa-action="close-confirm" id="confirm-no"></button>
+          <button class="btn btn--primary" type="button" data-santa-action="confirm-send" id="confirm-yes"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Просмотрщик галереи -->
+  <div class="viewer" id="viewer" aria-hidden="true">
+    <div class="viewer__top">
+      <span class="viewer__counter" id="viewer-counter">1 / 20</span>
+      <button class="viewer__close" id="viewer-close" type="button" data-i18n-aria="gallery.close" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <img class="viewer__img" id="viewer-img" src="" alt="">
+    <div class="viewer__nav">
+      <button class="viewer__btn" id="viewer-prev" type="button" data-i18n-aria="gallery.prev" aria-label="Предыдущий">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <button class="viewer__btn" id="viewer-next" type="button" data-i18n-aria="gallery.next" aria-label="Следующий">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="js/vendor/supabase.min.js"></script>
+  <script src="js/data.js?v=5"></script>
+  <script src="js/app.js?v=17"></script>
+</body>
+</html>
