@@ -1783,6 +1783,48 @@
     }
   }
 
+  /* ---------- Снег (как на сайте) ---------- */
+
+  var SNOW_KEY = 'gc_snow';
+
+  function snowEnabled() {
+    var saved = null;
+    try { saved = localStorage.getItem(SNOW_KEY); } catch (e) { /* noop */ }
+    if (saved === '0') return false;
+    if (saved === '1') return true;
+    // по умолчанию включён, кроме случая «уменьшить движение»
+    if (inTG && tg.reducedMotion === 'reduce') return false;
+    try { return !window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { /* noop */ }
+    return true;
+  }
+
+  function applySnowBtn(on) {
+    var btn = $('#snow-toggle');
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.classList.toggle('topbar__snow--off', !on);
+  }
+
+  function setSnow(on, persist) {
+    applySnowBtn(on);
+    if (!window.GCSnow) return;
+    if (on) window.GCSnow.start(); else window.GCSnow.stop();
+    if (persist) {
+      try { localStorage.setItem(SNOW_KEY, on ? '1' : '0'); } catch (e) { /* noop */ }
+    }
+  }
+
+  function bindSnow() {
+    var btn = $('#snow-toggle');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var on = !(window.GCSnow && window.GCSnow.isRunning());
+      hapticImpact('light');
+      setSnow(on, true);
+    });
+    setSnow(snowEnabled(), false);
+  }
+
   /* ---------- Инициализация ---------- */
 
   function init() {
@@ -1798,6 +1840,7 @@
     bindViewer();
     bindTabs();
     bindSanta();
+    bindSnow();
 
     setLang(detectLang());
     initSanta();

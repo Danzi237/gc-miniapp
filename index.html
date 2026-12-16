@@ -7,7 +7,7 @@
   <title>GlobalCommunity</title>
   <link rel="icon" type="image/webp" href="assets/logo.webp">
   <!-- Telegram Web App SDK подключается динамически в js/app.js (не блокирует загрузку) -->
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
   <div class="app">
@@ -20,7 +20,10 @@
           <span class="topbar__name">GlobalCommunity</span>
           <span class="topbar__note" data-i18n="topbar.note">Приватный Minecraft-сервер</span>
         </div>
-        <span class="topbar__badge" data-i18n="topbar.badge">Сезон IV</span>
+        <button class="topbar__badge topbar__snow" id="snow-toggle" type="button" aria-pressed="true" data-i18n-aria="topbar.snowToggle" aria-label="Включить или выключить снег">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/><path d="m20 16-4-4 4-4"/><path d="m4 8 4 4-4 4"/><path d="m16 4-4 4-4-4"/><path d="m8 20 4-4 4 4"/></svg>
+          <span data-i18n="topbar.snow">Снег</span>
+        </button>
 
         <!-- Переключатель языка (как на сайте: флаг + меню) -->
         <div class="lang" id="lang">
@@ -304,7 +307,8 @@
 
   <script src="js/vendor/supabase.min.js"></script>
   <script src="js/data.js?v=6"></script>
+  <script src="js/snow.js?v=1"></script>
   <script src="js/articles.js?v=1"></script>
-  <script src="js/app.js?v=19"></script>
+  <script src="js/app.js?v=20"></script>
 </body>
 </html>

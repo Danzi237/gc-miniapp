@@ -9,7 +9,7 @@ window.GC_I18N = {
     htmlLang: 'ru',
     docTitle: 'GlobalCommunity — приватный полуванильный Minecraft-сервер',
 
-    topbar: { note: 'Приватный Minecraft-сервер', badge: 'Сезон IV' },
+    topbar: { note: 'Приватный Minecraft-сервер', badge: 'Сезон IV', snow: 'Снег', snowToggle: 'Включить или выключить снег' },
 
     nav: { home: 'Главная', season: 'Сезоны', gallery: 'Галерея', community: 'Соц-Сети', santa: 'Дед Мороз', site: 'Сайт' },
 
@@ -315,7 +315,7 @@ window.GC_I18N = {
     htmlLang: 'be',
     docTitle: 'GlobalCommunity — прыватны паўванільны Minecraft-сервер',
 
-    topbar: { note: 'Прыватны Minecraft-сервер', badge: 'Сезон IV' },
+    topbar: { note: 'Прыватны Minecraft-сервер', badge: 'Сезон IV', snow: 'Снег', snowToggle: 'Уключыць або выключыць снег' },
 
     nav: { home: 'Галоўная', season: 'Сезоны', gallery: 'Галерэя', community: 'Сацсеткі', santa: 'Дзед Мароз', site: 'Сайт' },
 
