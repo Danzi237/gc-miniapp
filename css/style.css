@@ -2033,22 +2033,17 @@ button:focus-visible, a:focus-visible {
 }
 
 .egg__banner {
-  position: absolute;
-  left: 50%;
-  top: 47%;
-  transform: translate(-50%, -50%);
-  z-index: 0;
-  font-size: clamp(30px, 12vw, 58px);
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  font-size: clamp(26px, 9vw, 44px);
   font-weight: 800;
   letter-spacing: -1px;
-  line-height: 1;
-  white-space: nowrap;
+  line-height: 1.05;
   background: linear-gradient(90deg, #1d4ed8, #60a5fa 45%, #1d4ed8);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  opacity: 0.6;
-  pointer-events: none;
 }
 
 .egg__stage {
