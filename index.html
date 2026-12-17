@@ -7,7 +7,7 @@
   <title>GlobalCommunity</title>
   <link rel="icon" type="image/webp" href="assets/logo.webp">
   <!-- Telegram Web App SDK подключается динамически в js/app.js (не блокирует загрузку) -->
-  <link rel="stylesheet" href="css/style.css?v=9">
+  <link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
   <div class="app">
@@ -54,6 +54,16 @@
             <button class="btn btn--ghost" id="btn-about" type="button" data-i18n="hero.about">О сервере</button>
           </div>
         </div>
+
+        <!-- Яйцо с днём рождения (как на сайте) -->
+        <section class="egg" id="egg-block">
+          <h2 class="egg__banner" data-i18n="hero.eggBanner">С ДР, Vo1tr0n!</h2>
+          <div class="egg__stage" id="egg-stage" data-i18n-aria="hero.eggHint" aria-label="Нажми на яйцо">
+            <div class="egg__placeholder" aria-hidden="true"></div>
+          </div>
+          <p class="egg__hint" data-i18n="hero.eggHint">Нажми на яйцо</p>
+          <button class="btn btn--ghost btn--small egg__btn" id="egg-crack" type="button" data-i18n="hero.eggCrack">Расколоть яйцо</button>
+        </section>
 
         <div class="section" id="about-block">
           <p class="section__kicker" data-i18n="about.kicker">Почему мы?</p>
@@ -286,6 +296,26 @@
     </div>
   </div>
 
+  <!-- Модалка открытки из яйца -->
+  <div class="modal" id="egg-modal" aria-hidden="true">
+    <div class="modal__backdrop" data-egg-close></div>
+    <div class="modal__sheet egg-card" role="dialog" aria-modal="true" aria-labelledby="egg-card-title">
+      <div class="modal__head">
+        <div class="egg-card__titles">
+          <b id="egg-card-title" data-i18n="hero.eggTitle">С ДР, Артём!</b>
+          <span class="egg-card__sub" data-i18n="hero.eggDesc">Открытка из расколотого яйца</span>
+        </div>
+        <button class="modal__close" type="button" data-egg-close data-i18n-aria="hero.eggClose" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <img class="egg-card__img" src="assets/egg/voltron_letter.webp" alt="" data-i18n-aria="hero.eggTitle">
+      <div class="egg-card__actions">
+        <a class="btn btn--primary btn--wide" href="assets/egg/voltron_letter.webp" download="voltron-otkrytka.webp" data-i18n="hero.eggDownload">Скачать открытку</a>
+      </div>
+    </div>
+  </div>
+
   <!-- Просмотрщик галереи -->
   <div class="viewer" id="viewer" aria-hidden="true">
     <div class="viewer__top">
@@ -306,9 +336,10 @@
   </div>
 
   <script src="js/vendor/supabase.min.js"></script>
-  <script src="js/data.js?v=6"></script>
+  <script src="js/data.js?v=7"></script>
   <script src="js/snow.js?v=1"></script>
   <script src="js/articles.js?v=1"></script>
-  <script src="js/app.js?v=20"></script>
+  <script src="js/egg.js?v=17"></script>
+  <script src="js/app.js?v=21"></script>
 </body>
 </html>
