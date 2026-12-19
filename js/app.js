@@ -1900,13 +1900,6 @@
   /* ---------- Инициализация ---------- */
 
   function init() {
-    if (inTG) {
-      tg.ready();
-      tg.expand();
-      applyTheme();
-      try { tg.onEvent('themeChanged', applyTheme); } catch (e) { /* noop */ }
-    }
-
     bindLang();
     bindGallery();
     bindViewer();
@@ -1938,16 +1931,22 @@
     script.onerror = finish;
     document.head.appendChild(script);
 
-    // страховка: не ждём SDK дольше 2.5 секунд
-    setTimeout(finish, 2500);
+    // страховка: не ждём SDK дольше 1.5 секунд
+    setTimeout(finish, 1500);
   }
 
+  // Инициализируем сразу без ожидания SDK — UI показывается мгновенно.
+  // Telegram SDK подхватится асинхронно и применит тему/haptic когда загрузится.
   function start() {
+    init();
     loadTelegramSdk(function () {
-      // перечитать tg после загрузки SDK
       tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
       inTG = !!(tg && typeof tg.ready === 'function');
-      init();
+      if (inTG) {
+        try { tg.ready(); tg.expand(); } catch (e) { /* noop */ }
+        applyTheme();
+        try { tg.onEvent('themeChanged', applyTheme); } catch (e) { /* noop */ }
+      }
     });
   }
 
