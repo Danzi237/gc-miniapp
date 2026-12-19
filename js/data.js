@@ -13,6 +13,12 @@ window.GC_I18N = {
 
     nav: { home: 'Главная', season: 'Сезоны', gallery: 'Галерея', community: 'Соц-Сети', santa: 'Дед Мороз', site: 'Сайт' },
 
+    toast: {
+      newYearTitle: 'Новый год уже близко!',
+      newYearText: 'Не забудь написать письмо Деду Морозу.',
+      close: 'Закрыть уведомление'
+    },
+
     lang: { label: 'Язык', choose: 'Выбрать язык сайта' },
 
     hero: {
@@ -318,6 +324,12 @@ window.GC_I18N = {
     topbar: { note: 'Прыватны Minecraft-сервер', badge: 'Сезон IV', snow: 'Снег', snowToggle: 'Уключыць або выключыць снег' },
 
     nav: { home: 'Галоўная', season: 'Сезоны', gallery: 'Галерэя', community: 'Сацсеткі', santa: 'Дзед Мароз', site: 'Сайт' },
+
+    toast: {
+      newYearTitle: 'Новы год ужо блізка!',
+      newYearText: 'Не забудзь напісаць ліст Дзеду Маразу.',
+      close: 'Закрыць апавяшэнне'
+    },
 
     lang: { label: 'Мова', choose: 'Выбраць мову сайта' },
 

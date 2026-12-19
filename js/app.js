@@ -115,6 +115,78 @@
     }
   }
 
+  /* ---------- Toast ---------- */
+
+  function getToastStack() {
+    var stack = $('#toast-stack');
+    if (stack) return stack;
+    stack = document.createElement('div');
+    stack.id = 'toast-stack';
+    stack.className = 'toast-stack';
+    stack.setAttribute('aria-live', 'polite');
+    stack.setAttribute('aria-atomic', 'false');
+    document.body.appendChild(stack);
+    return stack;
+  }
+
+  function closeToast(toastEl) {
+    if (!toastEl || toastEl.classList.contains('toast--hiding')) return;
+    toastEl.classList.add('toast--hiding');
+    window.setTimeout(function () {
+      if (toastEl.parentNode) toastEl.parentNode.removeChild(toastEl);
+    }, 180);
+  }
+
+  function showToast(options) {
+    var opts = options || {};
+    var stack = getToastStack();
+    var toastEl = document.createElement('div');
+    toastEl.className = 'toast' + (opts.className ? ' ' + opts.className : '');
+    toastEl.setAttribute('role', opts.role || 'status');
+
+    var iconHtml = opts.icon
+      ? '<span class="toast__icon" aria-hidden="true">' + strokeSvg(opts.icon, 18) + '</span>'
+      : '<span class="toast__icon" aria-hidden="true"></span>';
+    var closeHtml = opts.closable
+      ? '<button class="toast__close" type="button" data-toast-close aria-label="' + esc(t('toast.close')) + '">' + strokeSvg('close', 16) + '</button>'
+      : '';
+
+    toastEl.innerHTML =
+      iconHtml +
+      '<span class="toast__body">' +
+        '<b class="toast__title">' + esc(opts.title || '') + '</b>' +
+        (opts.text ? '<span class="toast__text">' + esc(opts.text) + '</span>' : '') +
+      '</span>' +
+      closeHtml;
+
+    stack.appendChild(toastEl);
+
+    if (opts.closable) {
+      toastEl.addEventListener('click', function (e) {
+        var btn = e.target && e.target.closest ? e.target.closest('[data-toast-close]') : null;
+        if (!btn) return;
+        hapticImpact('light');
+        closeToast(toastEl);
+      });
+    }
+
+    if (opts.duration) {
+      window.setTimeout(function () { closeToast(toastEl); }, opts.duration);
+    }
+
+    return toastEl;
+  }
+
+  function showNewYearToast() {
+    showToast({
+      title: t('toast.newYearTitle'),
+      text: t('toast.newYearText'),
+      icon: 'sparkles',
+      closable: true,
+      duration: 9000
+    });
+  }
+
   /* ---------- Открытие ссылок ---------- */
 
   function openLink(url) {
@@ -1844,6 +1916,7 @@
 
     setLang(detectLang());
     initSanta();
+    showNewYearToast();
 
     var savedTab = null;
     try { savedTab = localStorage.getItem('gc_tab'); } catch (e) { /* noop */ }
